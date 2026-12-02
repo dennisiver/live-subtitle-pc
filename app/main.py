@@ -668,6 +668,7 @@ def _selftest():
     import psutil  # noqa
     if IS_MAC:
         assert _os.access(asset("maccap"), _os.X_OK), "缺少 maccap"
+        assert _os.access(asset("mactr"), _os.X_OK), "缺少 mactr"
     else:
         assert _os.path.exists(asset("proccap.exe")), "缺少 proccap.exe"
     # sherpa-onnx 與 onnxruntime 同時載入要能共存（讀畫面＋聽聲音切換時會在同一個程式裡）

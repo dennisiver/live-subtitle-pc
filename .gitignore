@@ -6,3 +6,4 @@ assets/silero_vad.onnx
 selftest.log
 .venv/
 assets/maccap
+assets/mactr

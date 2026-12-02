@@ -23,12 +23,19 @@
   - [x] Python ProcessCapture：程式重開後自動接上、無殘留行程
 - [ ] M5 讀畫面字幕在 .app 實機測試（需要「螢幕錄製」權限）
 - [x] M6 打包 `.app`＋selftest（`./build_mac.sh`，約 316MB）
+- [x] M8 翻譯改用 Apple 翻譯（`native/mactr.swift`，macOS 26 以上）
+  - [x] 實作：常駐 mactr＋Python `AppleTranslator`；Apple 不支援的語言退回 NLLB（NLLB 延遲載入）
+  - [x] 測試：e2e 全過；不支援語言（fa）退回 NLLB；mactr 被結束後自動重啟
+  - [x] .app 實機：英文語音 → 「英鎊」正確、無 ⁇
+  - [x] NLLB 退回路徑：`disable_unk`＋「英 ⁇」補「英鎊」＋清掉殘留 ⁇
 - [ ] M7 使用者實機驗收
   - [x] ⌃⌥Z 快捷鍵（使用者 2026-12-02 確認 Windows 鍵盤 Ctrl+Alt+Z 有反應）  - [ ] 選單列「字」圖示  - [ ] 只聽 Chrome／Safari
   - [ ] 全螢幕上方顯示字幕：Claude 已用全螢幕「文字編輯」實測（開、暫停、繼續）；待使用者用影片確認；全螢幕時拖曳字幕條未實測
   - [ ] 台語模型速度
 
 ## 已知事項
+- 斷句（原專案 `pieces()`）只影響 NLLB：「??」會切出單獨的「?」被亂翻、「1.5」會切成「1。5」。Apple 翻譯整句送出，不受影響。
+- 用模擬按鍵（computer-use）在「注音」輸入法下送 ⌃⌥Z 不會觸發；使用者實體按鍵在注音下正常（2026-12-02 確認）。
 - 字幕條是 nonactivatingPanel（styleMask | 0x80），才能疊在其他 App 的全螢幕空間；只設 canJoinAllSpaces＋fullScreenAuxiliary 不夠。
 - 快捷鍵紀錄：`~/Library/Application Support/LiveSubtitleMac/hotkey.log`（註冊結果與每次按下的時間）。
 - 重新打包後「系統錄音」權限仍有效（2026-12-02 實測）。
@@ -42,3 +49,4 @@
 - 2026-12-02 安裝到 /Applications/即時繁中字幕.app（ditto 複製，簽章驗證通過）。
 - 2026-12-02 使用者回報全螢幕時字幕被蓋住：改成不搶焦點的面板，實測可顯示；重新打包並更新 /Applications。
 - 2026-12-02 使用者要字幕透明：config bg 84→0（面板「底色深淺」滑桿可調；備份 config.json.bak-20261202），未改程式。
+- 2026-12-02 使用者回報字幕出現 ⁇：查出是 NLLB 中文字典缺字；改用 Apple 翻譯（NLLB 作退回），重新打包並更新 /Applications。

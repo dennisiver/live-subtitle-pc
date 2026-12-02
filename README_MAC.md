@@ -27,3 +27,8 @@ uv venv -p 3.12 .venv && uv pip install -p .venv -r requirements.txt
 | 快捷鍵 | Ctrl+Alt+Z | ⌃⌥Z（Carbon，不需輔助使用權限） |
 | 字型 | 微軟正黑體／新細明體 | 蘋方／宋體／蘭亭黑 |
 | 圖示位置 | 工作列 | 選單列 |
+| 翻譯 | NLLB-200 | macOS 26 以上用系統內建的 Apple 翻譯（`mactr`）；不支援的語言退回 NLLB |
+
+## 翻譯
+- macOS 26 以上，已安裝語言包的語言會用 Apple 翻譯（離線）。語言包在「系統設定 → 一般 → 語言與地區 → 翻譯語言」下載。
+- 其他語言、或 macOS 26 以前，用 NLLB-200（仍需在 app 內下載翻譯模型）。

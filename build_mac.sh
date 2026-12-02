@@ -8,8 +8,9 @@ NAME="即時繁中字幕"
 BID="io.github.livesubtitle.mac"
 VER=$($PY -c 'import re;print(re.search(r"VERSION = \"(.+?)\"", open("app/paths.py",encoding="utf-8").read()).group(1))')
 
-# 1. 錄音小程式 maccap（Core Audio process tap）
+# 1. 錄音小程式 maccap（Core Audio process tap）、翻譯小程式 mactr（Apple 翻譯，macOS 26 以上才會用到）
 xcrun swiftc -O -target arm64-apple-macos14.2 native/maccap.swift -o assets/maccap
+xcrun swiftc -O -parse-as-library -target arm64-apple-macos14.2 native/mactr.swift -o assets/mactr
 
 # 2. VAD 模型
 [ -f assets/silero_vad.onnx ] || curl -fsSL -o assets/silero_vad.onnx \
@@ -30,7 +31,7 @@ fi
 rm -rf "dist/$NAME.app" "dist/$NAME"
 $PY -m PyInstaller --noconfirm --windowed --name "$NAME" --icon build/icon.icns \
   --osx-bundle-identifier "$BID" --target-arch arm64 \
-  --add-data "assets:assets" --add-binary "assets/maccap:assets" \
+  --add-data "assets:assets" --add-binary "assets/maccap:assets" --add-binary "assets/mactr:assets" \
   --exclude-module soundcard \
   --collect-all sherpa_onnx --collect-all ctranslate2 --collect-all rapidocr --collect-binaries onnxruntime \
   --hidden-import mss --hidden-import psutil --collect-binaries sentencepiece run.py
