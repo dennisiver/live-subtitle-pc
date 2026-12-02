@@ -4,3 +4,5 @@ dist/
 *.spec
 assets/silero_vad.onnx
 selftest.log
+.venv/
+assets/maccap
